@@ -65,8 +65,7 @@ while True:
             if nota < 1 or nota > 5:
                 print('Nota inválida. Digite uma nota entre 1 e 5.')
             else:
-                inscricoes.append({'usuario': usuario_logado['nome'], 'evento': nome_evento, 'nota': nota})
-                print('Avaliação realizada com sucesso!')
+                avaliar_evento(nome_evento, usuario_logado['nome'], nota)
         else:
             print('Somente participantes podem avaliar eventos.')
     elif escolha == 5:
