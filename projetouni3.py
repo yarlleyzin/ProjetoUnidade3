@@ -61,11 +61,8 @@ while True:
     elif escolha == 4:
         if usuario_logado and usuario_logado['tipo'] == 'participante':
             nome_evento = input('Digite o nome do evento que deseja avaliar: ')
-            nota = int(input('Digite uma nota de 1 a 5 para o evento: '))
-            if nota < 1 or nota > 5:
-                print('Nota inválida. Digite uma nota entre 1 e 5.')
-            else:
-                avaliar_evento(nome_evento, usuario_logado['nome'], nota)
+            nota = ler_inteiro('Digite uma nota de 1 a 5 para o evento: ', 1, 5)
+            avaliar_evento(nome_evento, usuario_logado['nome'], nota)
         else:
             print('Somente participantes podem avaliar eventos.')
     elif escolha == 5:
@@ -76,9 +73,9 @@ while True:
             nome_evento = input('Digite o nome do evento: ')
             local = input('Digite o local do evento: ')
             data = input('Digite a data do evento (DD/MM/AAAA): ')
-            ingressos = input('Digite o número de ingressos: ')
+            ingressos = ler_inteiro('Digite o número de ingressos: ')
             descricao = input('Digite uma descrição para o evento: ')
-            preco = input('Digite o preço do ingresso: ')
+            preco = ler_preco('Digite o preço do ingresso: ')
             cadastrar_evento(nome_evento, local, data, ingressos, descricao, preco, usuario_logado['nome'])
         else:
             print('Apenas administradores podem cadastrar eventos.')
