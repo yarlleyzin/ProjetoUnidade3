@@ -12,7 +12,7 @@ import Funções as f
 
 class Base(unittest.TestCase):
     def setUp(self):
-        for lista in (f.usuarios, f.eventos, f.inscricoes, f.usuarios_proibidos):
+        for lista in (f.usuarios, f.eventos, f.inscricoes, f.avaliacoes, f.usuarios_proibidos):
             lista.clear()
 
     def chamar(self, funcao, *args, respostas=()):
@@ -83,6 +83,28 @@ class Eventos(Base):
         f.usuarios_proibidos.append({'nome': 'Leo', 'idade': 11})
         self.chamar(f.adicionar_participante, 'Show', respostas=['Leo'])
         self.assertEqual(f.inscricoes, [])
+
+
+class Avaliacoes(Base):
+    def test_avaliacao_nao_conta_como_inscricao(self):
+        self.criar_evento(preco=50)
+        self.chamar(f.participar_evento, 'Show', 'Ana')
+        self.chamar(f.avaliar_evento, 'Show', 'Ana', 5)
+        _, saida = self.chamar(f.verificar_valor_arrecadado, 'Show', 'Admin')
+        self.assertIn('R$50.00, Número de inscritos: 1', saida)
+
+    def test_media_com_inscritos_que_nao_avaliaram(self):
+        self.criar_evento()
+        self.chamar(f.participar_evento, 'Show', 'Ana')
+        self.chamar(f.avaliar_evento, 'show', 'Ana', 4)
+        self.chamar(f.participar_evento, 'Show', 'Bia')
+        _, saida = self.chamar(f.verificar_media_avaliacao, 'SHOW')
+        self.assertIn('4.00 estrelas', saida)
+
+    def test_evento_inexistente_nao_e_avaliado(self):
+        _, saida = self.chamar(f.avaliar_evento, 'Nada', 'Ana', 5)
+        self.assertIn('Evento não encontrado', saida)
+        self.assertEqual(f.avaliacoes, [])
 
 
 if __name__ == '__main__':

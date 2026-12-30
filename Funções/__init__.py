@@ -2,6 +2,7 @@
 usuarios = []
 eventos = []
 inscricoes = []
+avaliacoes = []
 usuarios_proibidos = []
 
 
@@ -173,13 +174,22 @@ def salvar_participantes_em_arquivo():
     print('Lista de participantes salva em participantes.txt.')
 
 
+def avaliar_evento(nome_evento, usuario, nota):
+    for evento in eventos:
+        if evento['nome'].lower() == nome_evento.lower():
+            avaliacoes.append({'usuario': usuario, 'evento': evento['nome'], 'nota': nota})
+            print('Avaliação realizada com sucesso!')
+            return
+    print('Evento não encontrado.')
+
+
 def verificar_media_avaliacao(nome_evento):
     encontrado = False
     for evento in eventos:
         if evento['nome'].lower() == nome_evento.lower():
-            avaliacoes = [inscricao['nota'] for inscricao in inscricoes if inscricao['evento'] == nome_evento]
-            if avaliacoes:
-                media = sum(avaliacoes) / len(avaliacoes)
+            notas = [avaliacao['nota'] for avaliacao in avaliacoes if avaliacao['evento'] == evento['nome']]
+            if notas:
+                media = sum(notas) / len(notas)
                 print(f'Média de avaliações para o evento "{nome_evento}": {media:.2f} estrelas')
             else:
                 print('Nenhuma avaliação encontrada para este evento.')
