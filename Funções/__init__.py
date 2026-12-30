@@ -202,7 +202,7 @@ def listar_todos_participantes():
 
 
 def salvar_participantes_em_arquivo():
-    with open('participantes.txt', 'w') as file:
+    with open('participantes.txt', 'w', encoding='utf-8') as file:
         for inscricao in inscricoes:
             file.write(f"Evento: {inscricao['evento']}, Participante: {inscricao['usuario']}\n")
     print('Lista de participantes salva em participantes.txt.')
