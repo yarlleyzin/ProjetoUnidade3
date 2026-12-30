@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+
+# Written by the program
+participantes.txt
