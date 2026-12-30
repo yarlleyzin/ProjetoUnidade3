@@ -21,6 +21,12 @@ class Menu(unittest.TestCase):
     def test_abre_e_fecha_sem_matplotlib(self):
         self.assertIn('Programa encerrado.', self.executar('0'))
 
+    def test_login_errado_avisa_mesmo_com_alguem_conectado(self):
+        cadastro = ['2', 'Ana', 'ana@teste.com', '1234', '1234']
+        saida = self.executar(*cadastro, '3', 'ana@teste.com', '1234', '3', 'ana@teste.com', 'errada', '0')
+        self.assertIn('Olá, Ana', saida)
+        self.assertIn('Email ou senha incorretos.', saida)
+
 
 if __name__ == '__main__':
     unittest.main()
