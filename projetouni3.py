@@ -56,7 +56,7 @@ while True:
                 usuario_logado = usuario
                 print(f'Olá, {usuario["nome"]}, você entrou no sistema!')
                 break
-        if not usuario_logado:
+        else:
             print('Email ou senha incorretos.')
     elif escolha == 4:
         if usuario_logado and usuario_logado['tipo'] == 'participante':
