@@ -10,7 +10,11 @@ permissions:
 
 jobs:
   tests:
-    runs-on: ubuntu-latest
+    # Windows too: it is where the default text encoding is not UTF-8.
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7

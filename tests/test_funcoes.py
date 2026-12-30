@@ -1,6 +1,8 @@
 import contextlib
 import io
+import os
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -142,6 +144,21 @@ class Numeros(Base):
     def test_idade_invalida_nao_fecha_o_programa(self):
         permitido, _ = self.chamar(f.verificar_idade, respostas=['abc', '-3', '20'])
         self.assertTrue(permitido)
+
+
+class Arquivo(Base):
+    def test_nomes_com_qualquer_letra_sao_salvos(self):
+        self.criar_evento()
+        self.chamar(f.participar_evento, 'Show', 'João Łukasz')
+        antes = os.getcwd()
+        with tempfile.TemporaryDirectory() as pasta:
+            os.chdir(pasta)
+            try:
+                self.chamar(f.salvar_participantes_em_arquivo)
+                texto = Path('participantes.txt').read_text(encoding='utf-8')
+            finally:
+                os.chdir(antes)
+        self.assertEqual(texto, 'Evento: Show, Participante: João Łukasz\n')
 
 
 if __name__ == '__main__':
