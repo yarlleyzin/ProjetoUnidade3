@@ -18,12 +18,19 @@ pip install matplotlib
 python projetouni3.py
 ```
 
+## Test it
+
+```bash
+python -m unittest discover -s tests
+```
+
 ## Structure
 
 | Path | Contents |
 |:--|:--|
 | `projetouni3.py` | Menu and program flow |
 | `Funções/__init__.py` | Validation, events, registrations and reports |
+| `tests/` | Automated tests |
 
 ## Limits
 
