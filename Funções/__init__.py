@@ -1,9 +1,37 @@
+import math
 
 usuarios = []
 eventos = []
 inscricoes = []
 avaliacoes = []
 usuarios_proibidos = []
+
+
+def ler_inteiro(mensagem, minimo=0, maximo=None):
+    while True:
+        try:
+            valor = int(input(mensagem))
+        except ValueError:
+            print('Valor inválido! Digite um número inteiro.')
+            continue
+        if valor < minimo:
+            print(f'Digite um número a partir de {minimo}.')
+        elif maximo is not None and valor > maximo:
+            print(f'Digite um número até {maximo}.')
+        else:
+            return valor
+
+
+def ler_preco(mensagem):
+    while True:
+        try:
+            valor = float(input(mensagem).replace(',', '.'))
+        except ValueError:
+            print('Valor inválido! Digite um preço, por exemplo 25,50.')
+            continue
+        if math.isfinite(valor) and valor >= 0:
+            return valor
+        print('O preço não pode ser negativo.' if valor < 0 else 'Valor inválido! Digite um preço, por exemplo 25,50.')
 
 
 def verificar_email(email):
@@ -34,7 +62,7 @@ def verificar_senhas(senha1, senha2):
 
 
 def verificar_idade():
-    idade = int(input('Digite sua idade: '))
+    idade = ler_inteiro('Digite sua idade: ')
     if idade < 12:
         print('Usuários menores de 12 anos não podem ser cadastrados.')
         usuarios_proibidos.append({'nome': input('Digite seu nome: '), 'idade': idade})

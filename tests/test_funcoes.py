@@ -130,5 +130,19 @@ class Ingressos(Base):
         self.assertEqual([i['usuario'] for i in f.inscricoes], ['Ana'])
 
 
+class Numeros(Base):
+    def test_inteiro_pede_de_novo(self):
+        valor, _ = self.chamar(f.ler_inteiro, 'Nota: ', 1, 5, respostas=['dez', '', '9', '4'])
+        self.assertEqual(valor, 4)
+
+    def test_preco_aceita_virgula_e_recusa_negativo(self):
+        valor, _ = self.chamar(f.ler_preco, 'Preço: ', respostas=['grátis', '-1', 'nan', '10,50'])
+        self.assertEqual(valor, 10.5)
+
+    def test_idade_invalida_nao_fecha_o_programa(self):
+        permitido, _ = self.chamar(f.verificar_idade, respostas=['abc', '-3', '20'])
+        self.assertTrue(permitido)
+
+
 if __name__ == '__main__':
     unittest.main()
