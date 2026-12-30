@@ -11,10 +11,10 @@ A command-line event manager written in Python as coursework. The program's inte
 
 ## Run it
 
-You need Python 3 and [Matplotlib](https://matplotlib.org), which draws the chart.
+You need Python 3. The bar chart also needs [Matplotlib](https://matplotlib.org); everything else works without it.
 
 ```bash
-pip install matplotlib
+pip install -r requirements.txt
 python projetouni3.py
 ```
 
