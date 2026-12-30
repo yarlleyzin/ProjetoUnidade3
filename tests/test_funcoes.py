@@ -120,5 +120,15 @@ class Remocao(Base):
         self.assertEqual([a['evento'] for a in f.avaliacoes], ['Feira'])
 
 
+class Ingressos(Base):
+    def test_administrador_tambem_respeita_o_limite(self):
+        self.criar_evento(ingressos=1)
+        self.chamar(f.adicionar_participante, 'Show', respostas=['Ana'])
+        self.assertEqual(f.eventos[0]['ingressos'], 0)
+        _, saida = self.chamar(f.adicionar_participante, 'Show', respostas=['Bia'])
+        self.assertIn('esgotados', saida)
+        self.assertEqual([i['usuario'] for i in f.inscricoes], ['Ana'])
+
+
 if __name__ == '__main__':
     unittest.main()
