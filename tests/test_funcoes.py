@@ -107,5 +107,18 @@ class Avaliacoes(Base):
         self.assertEqual(f.avaliacoes, [])
 
 
+class Remocao(Base):
+    def test_evento_novo_com_o_mesmo_nome_comeca_vazio(self):
+        self.criar_evento('Show')
+        self.criar_evento('Feira')
+        for nome in ('Show', 'Feira'):
+            self.chamar(f.participar_evento, nome, 'Ana')
+            self.chamar(f.avaliar_evento, nome, 'Ana', 1)
+        self.chamar(f.remover_evento, 'Show', 'Admin')
+        self.criar_evento('Show')
+        self.assertEqual([i['evento'] for i in f.inscricoes], ['Feira'])
+        self.assertEqual([a['evento'] for a in f.avaliacoes], ['Feira'])
+
+
 if __name__ == '__main__':
     unittest.main()
