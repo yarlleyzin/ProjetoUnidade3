@@ -87,6 +87,8 @@ def remover_evento(nome_evento, criador):
     for evento in eventos:
         if evento['nome'] == nome_evento and evento['criador'] == criador:
             eventos.remove(evento)
+            inscricoes[:] = [i for i in inscricoes if i['evento'] != nome_evento]
+            avaliacoes[:] = [a for a in avaliacoes if a['evento'] != nome_evento]
             print('Evento removido com sucesso!')
             return
     print('Evento não encontrado ou você não tem permissão para removê-lo.')
