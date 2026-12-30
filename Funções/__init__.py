@@ -145,7 +145,11 @@ def adicionar_participante(nome_evento):
         return
     for evento in eventos:
         if evento['nome'] == nome_evento:
+            if evento['ingressos'] <= 0:
+                print('Ingressos esgotados para este evento.')
+                return
             inscricoes.append({'usuario': nome, 'evento': nome_evento})
+            evento['ingressos'] -= 1
             print(f'Usuário {nome} adicionado ao evento {nome_evento} com sucesso!')
             return
     print('Evento não encontrado.')
