@@ -1,8 +1,4 @@
 from Funções import *
-import os
-import matplotlib.pyplot as plt
-
-os.system('pip install matplotlib')
 
 print('-----BEM VINDO AO FESTIVAL DE EVENTOS!-----')
 
@@ -128,6 +124,11 @@ while True:
         if not eventos:
             print('Nenhum evento cadastrado.')
         else:
+            try:
+                import matplotlib.pyplot as plt
+            except ImportError:
+                print('O gráfico precisa do Matplotlib. Instale com: pip install -r requirements.txt')
+                continue
             nomes_eventos = [evento['nome'] for evento in eventos]
             participantes_eventos = [sum(1 for inscricao in inscricoes if inscricao['evento'] == evento['nome']) for evento in eventos]
             plt.bar(nomes_eventos, participantes_eventos)
